@@ -1,12 +1,11 @@
 <?php
 try{
     include 'includes/DatabaseConnection.php';
+    include 'includes/DatabaseFunctions.php';
 
-    $sql = 'SELECT joke.id, joketext, `name`, email FROM joke
-            INNER JOIN author ON authorid = author.id';
-
-    $jokes = $pdo->query($sql);
+    $jokes = allJokes($pdo);
     $title = 'Joke list';
+    $totalJokes = totalJokes($pdo);
 
     ob_start();
     include 'templates/jokes.html.php';

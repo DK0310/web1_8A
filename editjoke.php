@@ -1,5 +1,6 @@
 <?php
 include 'includes/DatabaseConnection.php';
+include 'includes/DatabaseFunctions.php';
 
 try {
     if (isset($_POST['joketext'])) {
@@ -12,13 +13,12 @@ try {
 
         header('Location: jokes.php');
     } else {
+        //$sql = 'SELECT * FROM joke WHERE id = :id';
+        //$stmt = $pdo->prepare($sql);
+        //$stmt->bindValue(':id', $_GET['id']);
+        //$stmt->execute();
 
-        $sql = 'SELECT * FROM joke WHERE id = :id';
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':id', $_GET['id']);
-        $stmt->execute();
-
-        $joke = $stmt->fetch();
+        $joke = getJoke($pdo, $_GET['id']);
         $title = 'Edit joke';
 
         ob_start();
